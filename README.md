@@ -19,6 +19,7 @@
 | **Semana 12** | Comunicación entre Microservicios con OpenFeign y Eureka Server (`categoria`, `producto`, `cliente`, `pedido`) | [Ver Proyecto Semana 12](./semana-12/) | [Informe Word](./semana-12/GLAB-S12-ISRAEL-ANGEL-HUAMAN-HUAMAN.docx) \| [README](./semana-12/README.md) |
 | **Semana 13** | Service Discovery y API Gateway con Spring Cloud Gateway y Eureka (`gateway-service`, `lb://`) | [Ver Proyecto Semana 13](./semana-13/) | [Informe Word](./semana-13/GLAB-S13-ISRAEL-ANGEL-HUAMAN-HUAMAN.docx) \| [README](./semana-13/README.md) |
 | **Semana 14** | Configuración Centralizada (Config Server) y Patrones de Resiliencia con Resilience4j (Circuit Breaker, Retry, Bulkhead) | [Ver Proyecto Semana 14](./semana-14/) | [Informe Word](./semana-14/GLAB-S14-ISRAEL-ANGEL-HUAMAN-HUAMAN.docx) \| [README](./semana-14/README.md) |
+| **Semana 15** | Implementación de Observabilidad con Spring Boot Actuator, Micrometer, Prometheus y Grafana | [Ver Proyecto Semana 15](./semana-15/) | [Informe Word](./semana-15/GLAB-S15-ISRAEL-ANGEL-HUAMAN-HUAMAN.docx) \| [README](./semana-15/README.md) |
 
 ---
 
@@ -110,3 +111,11 @@
 - **Pruebas reales en ejecución:** Todas las capturas de pantalla (`semana-14/docs/screenshots/`) fueron obtenidas directamente de los 6 microservicios Spring Boot levantados en vivo, incluyendo Dashboard de Eureka, Config Server, Actuator `/actuator/circuitbreakers`, concurrencia real y logs de consola.
 - Colección completa de Postman: [`semana-14/postman_collection.json`](./semana-14/postman_collection.json).
 - Documento oficial Word (.docx): [`semana-14/GLAB-S14-ISRAEL-ANGEL-HUAMAN-HUAMAN.docx`](./semana-14/GLAB-S14-ISRAEL-ANGEL-HUAMAN-HUAMAN.docx).
+
+#### 📌 Semana 15: Implementación de Observabilidad (Actuator, Prometheus y Grafana)
+- **Spring Boot Actuator (Laboratorio 01 + Actividad 1):** Exposición de `/actuator`, `/actuator/health` (`show-details: always`) y `/actuator/metrics` en los 7 microservicios (`config-server`, `eureka-server`, `gateway-service`, `cliente-service`, `categoria-service`, `producto-service`, `pedido-service`).
+- **Micrometer + Prometheus Registry (Laboratorio 02 + Actividad 2):** Dependencia `io.micrometer:micrometer-registry-prometheus` y exportación habilitada en `/actuator/prometheus` para todo el ecosistema.
+- **Prometheus (Laboratorio 03 + Actividad 3):** Configuración centralizada en [`semana-15/observabilidad/prometheus/prometheus.yml`](./semana-15/observabilidad/prometheus/prometheus.yml) con scrape cada 5s y los **8/8 targets en estado `UP`** verificados en `http://localhost:9090/query` (`up`) y `http://localhost:9090/targets`.
+- **Grafana (Laboratorio 04 + Actividad 3):** Conexión validada con Data Source Prometheus (`http://localhost:9090`) y dashboard en vivo ([`dashboard-microservicios.json`](./semana-15/observabilidad/grafana/dashboard-microservicios.json)) monitoreando estado `UP`, memoria JVM Heap, CPU, hilos activos y peticiones HTTP.
+- **Capturas reales:** 17 evidencias auténticas en [`semana-15/docs/screenshots/`](./semana-15/docs/screenshots/).
+- Documento oficial Word (.docx): [`semana-15/GLAB-S15-ISRAEL-ANGEL-HUAMAN-HUAMAN.docx`](./semana-15/GLAB-S15-ISRAEL-ANGEL-HUAMAN-HUAMAN.docx).
